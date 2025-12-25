@@ -1,0 +1,41 @@
+{
+  "name": "Global Standard Epic Workflow",
+  "description": "Consolidated Epic workflow with On Hold and Cancelled statuses",
+  "statuses": [
+    {"statusReference": "To Do"},
+    {"statusReference": "In Progress"},
+    {"statusReference": "On Hold"},
+    {"statusReference": "Done"},
+    {"statusReference": "Cancelled"}
+  ],
+  "transitions": [
+    {
+      "name": "Create",
+      "to": "To Do",
+      "type": "initial"
+    },
+    {
+      "name": "Put On Hold",
+      "from": ["To Do", "In Progress"],
+      "to": "On Hold",
+      "type": "directed"
+    },
+    {
+      "name": "Resume Work",
+      "from": ["On Hold"],
+      "to": "In Progress",
+      "type": "directed"
+    },
+    {
+      "name": "Cancel Epic",
+      "to": "Cancelled",
+      "type": "global"
+    },
+    {
+      "name": "Finish Epic",
+      "from": ["In Progress"],
+      "to": "Done",
+      "type": "directed"
+    }
+  ]
+}
